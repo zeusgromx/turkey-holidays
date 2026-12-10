@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tatil — Türkiye resmi tatilleri ve iş günü hesabı</title>
+<meta name="description" content="Türkiye resmi tatilleri, Ramazan ve Kurban Bayramı tarihleri (Diyanet, 2024–2035), iş günü ekleme ve sayma. Açık kaynak JavaScript/TypeScript kütüphanesi.">
+<style>
+  :root {
+    --bg: #f7f6f3; --kart: #fff; --yazi: #1d1d1f; --soluk: #6b6b70; --cizgi: #e4e2dc;
+    --tatil: #d1453b; --tatil-bg: #fbe9e7; --yarim: #b7791f; --yarim-bg: #fdf3dc; --hs: #a3a3a8;
+    --vurgu: #1f6feb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111214; --kart: #1a1b1e; --yazi: #ececef; --soluk: #9a9aa2; --cizgi: #2c2d31;
+      --tatil: #ff7b72; --tatil-bg: #3a1d1b; --yarim: #e3b341; --yarim-bg: #33280f; --hs: #5f6068; --vurgu: #58a6ff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--yazi); }
+  main { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
+  header h1 { font-size: 28px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  header p { margin: 0; color: var(--soluk); }
+  header code { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 6px; padding: 2px 6px; font-size: 13px; }
+  .ust { display: flex; gap: 16px; flex-wrap: wrap; align-items: end; justify-content: space-between; margin: 24px 0 16px; }
+  .sonraki { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 12px; padding: 12px 16px; }
+  .sonraki b { font-size: 18px; }
+  .yil { display: flex; align-items: center; gap: 8px; }
+  button, input, select { font: inherit; color: inherit; background: var(--kart); border: 1px solid var(--cizgi); border-radius: 8px; padding: 6px 10px; }
+  button { cursor: pointer; }
+  button:hover { border-color: var(--soluk); }
+  .yil strong { font-size: 22px; min-width: 64px; text-align: center; }
+  .aylar { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+  .ay { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 12px; padding: 12px; }
+  .ay h3 { margin: 0 0 6px; font-size: 14px; display: flex; justify-content: space-between; }
+  .ay h3 span { color: var(--soluk); font-weight: 400; font-size: 12px; }
+  .gunler { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; font-size: 12px; font-variant-numeric: tabular-nums; }
+  .gunler .bas { color: var(--soluk); font-size: 11px; }
+  .gunler .g { padding: 3px 0; border-radius: 6px; }
+  .g.hs { color: var(--hs); }
+  .g.tatil { background: var(--tatil-bg); color: var(--tatil); font-weight: 600; }
+  .g.yarim { background: var(--yarim-bg); color: var(--yarim); font-weight: 600; }
+  .g.bugun { outline: 2px solid var(--vurgu); }
+  .lejant { display: flex; gap: 16px; color: var(--soluk); font-size: 13px; margin: 12px 0 24px; flex-wrap: wrap; }
+  .lejant i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .araclar { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; margin: 24px 0; }
+  .arac { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 12px; padding: 16px; }
+  .arac h2 { font-size: 16px; margin: 0 0 12px; }
+  .arac .satir { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .arac input[type=number] { width: 80px; }
+  .sonuc { margin-top: 12px; font-size: 18px; font-weight: 600; min-height: 27px; }
+  .aciklama { color: var(--soluk); font-size: 13px; margin-top: 4px; min-height: 20px; }
+  .liste { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 12px; padding: 4px 16px; }
+  .liste div { display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--cizgi); }
+  .liste div:last-child { border: 0; }
+  .liste .t { min-width: 190px; color: var(--soluk); font-variant-numeric: tabular-nums; }
+  .liste .dini { color: var(--tatil); }
+  .liste small { color: var(--yarim); }
+  pre { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 12px; padding: 16px; overflow-x: auto; font-size: 13px; }
+  footer { color: var(--soluk); font-size: 13px; margin-top: 32px; }
+  a { color: var(--vurgu); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>tatil</h1>
+    <p>Türkiye resmi tatilleri ve iş günü hesabı. Ramazan ve Kurban Bayramı tarihleri Diyanet'ten (2024–2035), arefe yarım günleri dahil.
+      <code>npm install tatil</code> · <a href="https://github.com/zeusgromx/tatil">GitHub</a></p>
+  </header>
+
+  <div class="ust">
+    <div class="sonraki" id="sonraki"></div>
+    <div class="yil">
+      <button id="onceki" aria-label="Önceki yıl">←</button>
+      <strong id="yilYazi"></strong>
+      <button id="sonrakiYil" aria-label="Sonraki yıl">→</button>
+    </div>
+  </div>
+
+  <div class="aylar" id="aylar"></div>
+  <div class="lejant">
+    <span><i style="background:var(--tatil-bg);outline:1px solid var(--tatil)"></i>resmi tatil</span>
+    <span><i style="background:var(--yarim-bg);outline:1px solid var(--yarim)"></i>arefe (13.00'ten sonra)</span>
+    <span><i style="background:var(--hs)"></i>hafta sonu</span>
+    <span id="yilOzet"></span>
+  </div>
+
+  <div class="araclar">
+    <section class="arac">
+      <h2>İş günü ekle</h2>
+      <div class="satir">
+        <input type="date" id="ekleTarih"> <span>+</span>
+        <input type="number" id="ekleN" value="5" step="1"> <span>iş günü</span>
+      </div>
+      <div class="sonuc" id="ekleSonuc"></div>
+      <div class="aciklama" id="ekleAciklama"></div>
+    </section>
+    <section class="arac">
+      <h2>İki tarih arası iş günü</h2>
+      <div class="satir">
+        <input type="date" id="sayBas"> <span>–</span> <input type="date" id="sayBit">
+      </div>
+      <div class="sonuc" id="saySonuc"></div>
+      <div class="aciklama">İki uç da dahil.</div>
+    </section>
+    <section class="arac">
+      <h2>Seçenekler</h2>
+      <label><input type="checkbox" id="yarim" checked> Arefe günü iş günü sayılsın (sabah çalışılır)</label><br>
+      <label><input type="checkbox" id="cumartesi"> Cumartesi iş günü</label>
+    </section>
+  </div>
+
+  <h2 style="font-size:18px">Tatil listesi</h2>
+  <div class="liste" id="liste"></div>
+
+  <h2 style="font-size:18px;margin-top:32px">Kullanım</h2>
+  <pre>import { tatiller, isGunuMu, isGunuEkle, isGunuSay, sonrakiTatil } from "tatil";
+
+isGunuMu("2026-03-20");               // false — Ramazan Bayramı 1. Gün
+isGunuEkle("2026-05-25", 3);          // "2026-06-02" — Kurban Bayramı atlanır
+isGunuSay("2026-05-01", "2026-05-31"); // 16
+sonrakiTatil("2026-12-10");           // { tarih: "2027-01-01", ad: "Yılbaşı", ... }</pre>
+
+  <footer>Bu sayfa paketin kendisini çalıştırır (<code>tatil.js</code>). Kaynak: 2429 sayılı Kanun ve Diyanet İşleri Başkanlığı dini günler listeleri.
+    Hükümetin ilan ettiği idari izinler resmi tatil değildir; kütüphanede <code>ekTatiller</code> seçeneğiyle eklenebilir. MIT lisanslı.</footer>
+</main>
+
+<script type="module">
+import { tatiller, tatilMi, isGunuMu, isGunuEkle, isGunuSay, sonrakiTatil, haftaninGunu, tarihYaz, KAPSAM } from "./tatil.js";
+
+const AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+const GUNLER = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
+const $ = (id) => document.getElementById(id);
+const bugun = tarihYaz(new Date());
+const iki = (n) => String(n).padStart(2, "0");
+const okunur = (s) => `${+s.slice(8)} ${AYLAR[+s.slice(5, 7) - 1]} ${s.slice(0, 4)} ${GUNLER[haftaninGunu(s)]}`;
+let yil = Math.min(Math.max(+bugun.slice(0, 4), KAPSAM.ilk), KAPSAM.son);
+const ops = () => ({ yarimGunIsGunu: $("yarim").checked, cumartesiIsGunu: $("cumartesi").checked });
+
+function takvimCiz() {
+  $("yilYazi").textContent = yil;
+  $("onceki").disabled = yil <= KAPSAM.ilk;
+  $("sonrakiYil").disabled = yil >= KAPSAM.son;
+  let html = "";
+  for (let a = 1; a <= 12; a++) {
+    const ilk = `${yil}-${iki(a)}-01`;
+    const gunSayisi = new Date(Date.UTC(yil, a, 0)).getUTCDate();
+    const son = `${yil}-${iki(a)}-${gunSayisi}`;
+    let h = `<div class="ay"><h3>${AYLAR[a - 1]}<span>${isGunuSay(ilk, son, ops())} iş günü</span></h3><div class="gunler">`;
+    h += ["Pt", "Sa", "Ça", "Pe", "Cu", "Ct", "Pz"].map((g) => `<div class="bas">${g}</div>`).join("");
+    h += "<div></div>".repeat((haftaninGunu(ilk) + 6) % 7);
+    for (let g = 1; g <= gunSayisi; g++) {
+      const s = `${yil}-${iki(a)}-${iki(g)}`;
+      const t = tatilMi(s);
+      const sinif = ["g", t ? (t.yarimGun ? "yarim" : "tatil") : [0, 6].includes(haftaninGunu(s)) ? "hs" : "", s === bugun ? "bugun" : ""].join(" ");
+      h += `<div class="${sinif}" title="${t ? t.ad : ""}">${g}</div>`;
+    }
+    html += h + "</div></div>";
+  }
+  $("aylar").innerHTML = html;
+  const tl = tatiller(yil);
+  $("liste").innerHTML = tl.map((t) =>
+    `<div><span class="t">${okunur(t.tarih)}</span><span class="${t.tur}">${t.ad}${t.yarimGun ? " <small>13.00'ten sonra</small>" : ""}</span></div>`).join("");
+  const tamGun = tl.filter((t) => !t.yarimGun && ![0, 6].includes(haftaninGunu(t.tarih))).length;
+  $("yilOzet").textContent = `${yil}: ${isGunuSay(`${yil}-01-01`, `${yil}-12-31`, ops())} iş günü, hafta içine denk gelen ${tamGun} tam gün tatil`;
+}
+
+function araclar() {
+  const ekle = $("ekleTarih").value, n = parseInt($("ekleN").value, 10);
+  try {
+    const sonuc = isGunuEkle(ekle, n, ops());
+    $("ekleSonuc").textContent = okunur(sonuc);
+    const atlanan = [];
+    for (let d = ekle; d !== sonuc; ) {
+      const t = new Date(Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8) + (n >= 0 ? 1 : -1)));
+      d = t.toISOString().slice(0, 10);
+      const x = tatilMi(d);
+      if (x && !(x.yarimGun && ops().yarimGunIsGunu)) atlanan.push(x.ad);
+    }
+    $("ekleAciklama").textContent = atlanan.length ? `Atlanan: ${[...new Set(atlanan.map((a) => a.replace(/ (\d\. Gün|Arifesi)$/, "")))].join(", ")}` : "";
+  } catch (e) { $("ekleSonuc").textContent = "—"; $("ekleAciklama").textContent = e.message; }
+  try {
+    $("saySonuc").textContent = `${isGunuSay($("sayBas").value, $("sayBit").value, ops())} iş günü`;
+  } catch (e) { $("saySonuc").textContent = "—"; }
+}
+
+const st = sonrakiTatil(bugun);
+if (st) {
+  const kalan = Math.round((Date.parse(st.tarih) - Date.parse(bugun)) / 864e5);
+  $("sonraki").innerHTML = `Sıradaki tatil: <b>${st.ad}</b><br>${okunur(st.tarih)} · ${kalan} gün sonra`;
+}
+$("ekleTarih").value = bugun;
+$("sayBas").value = `${bugun.slice(0, 7)}-01`;
+$("sayBit").value = `${bugun.slice(0, 4)}-12-31`;
+$("onceki").onclick = () => { yil--; takvimCiz(); };
+$("sonrakiYil").onclick = () => { yil++; takvimCiz(); };
+for (const id of ["ekleTarih", "ekleN", "sayBas", "sayBit"]) $(id).oninput = araclar;
+for (const id of ["yarim", "cumartesi"]) $(id).onchange = () => { takvimCiz(); araclar(); };
+takvimCiz(); araclar();
+</script>
+</body>
+</html>
