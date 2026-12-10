@@ -1,11 +1,11 @@
 {
-  "baslik": "tatil",
+  "baslik": "turkey-holidays",
   "adimlar": [
-    {"tur": "kart", "baslik": "tatil", "satirlar": ["Türkiye resmi tatilleri ve iş günü hesabı", "Ramazan ve Kurban Bayramı (Diyanet, 2024–2035) · arefe yarım günleri · CLI + TypeScript"], "sure": 2.5},
-    {"tur": "komut", "goster": "npx tatil takvim 2026-03", "calistir": ["node", "dist/cli.js", "takvim", "2026-03"], "bekle": 3.5},
-    {"tur": "komut", "goster": "npx tatil ekle 2026-05-25 3", "calistir": ["node", "dist/cli.js", "ekle", "2026-05-25", "3"], "bekle": 3.5, "temizle": true},
-    {"tur": "komut", "goster": "npx tatil say 2026-05-01 2026-05-31", "calistir": ["node", "dist/cli.js", "say", "2026-05-01", "2026-05-31"], "bekle": 2},
-    {"tur": "komut", "goster": "npx tatil sonraki", "calistir": ["node", "dist/cli.js", "sonraki", "2026-12-10"], "bekle": 2},
-    {"tur": "kart", "baslik": "npm install tatil", "satirlar": ["isGunuMu · isGunuEkle · isGunuSay · tatiller · sonrakiTatil", "Canlı demo: zeusgromx.github.io/tatil"], "sure": 3}
+    {"tur": "kart", "baslik": "turkey-holidays", "satirlar": ["Türkiye resmi tatilleri ve iş günü hesabı", "Ramazan ve Kurban Bayramı (Diyanet, 2024–2035) · arefe yarım günleri · CLI + TypeScript"], "sure": 2.5},
+    {"tur": "komut", "goster": "npx turkey-holidays takvim 2026-03", "calistir": ["node", "dist/cli.js", "takvim", "2026-03"], "bekle": 3.5},
+    {"tur": "komut", "goster": "npx turkey-holidays ekle 2026-05-25 3", "calistir": ["node", "dist/cli.js", "ekle", "2026-05-25", "3"], "bekle": 3.5, "temizle": true},
+    {"tur": "komut", "goster": "npx turkey-holidays say 2026-05-01 2026-05-31", "calistir": ["node", "dist/cli.js", "say", "2026-05-01", "2026-05-31"], "bekle": 2},
+    {"tur": "komut", "goster": "npx turkey-holidays sonraki", "calistir": ["node", "dist/cli.js", "sonraki", "2026-12-10"], "bekle": 2},
+    {"tur": "kart", "baslik": "npm install turkey-holidays", "satirlar": ["isGunuMu · isGunuEkle · isGunuSay · tatiller · sonrakiTatil", "Canlı demo: zeusgromx.github.io/turkey-holidays"], "sure": 3}
   ]
 }

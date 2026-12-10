@@ -8,7 +8,7 @@ const AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz",
 const bugun = () => tarihYaz(new Date());
 const okunur = (s: string) => `${+s.slice(8)} ${AYLAR[+s.slice(5, 7) - 1]} ${s.slice(0, 4)} ${GUNLER[haftaninGunu(s)]}`;
 
-const YARDIM = `tatil — Türkiye resmi tatilleri ve iş günü hesabı
+const YARDIM = `turkey-holidays (kısa adı: tatil) — Türkiye resmi tatilleri ve iş günü hesabı
 
   tatil [yıl]                     Yılın resmi tatilleri
   tatil takvim [YYYY-AA]          Aylık takvim

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>tatil — Türkiye resmi tatilleri ve iş günü hesabı</title>
+<title>turkey-holidays — Türkiye resmi tatilleri ve iş günü hesabı</title>
 <meta name="description" content="Türkiye resmi tatilleri, Ramazan ve Kurban Bayramı tarihleri (Diyanet, 2024–2035), iş günü ekleme ve sayma. Açık kaynak JavaScript/TypeScript kütüphanesi.">
 <style>
   :root {
@@ -63,9 +63,9 @@
 <body>
 <main>
   <header>
-    <h1>tatil</h1>
+    <h1>turkey-holidays</h1>
     <p>Türkiye resmi tatilleri ve iş günü hesabı. Ramazan ve Kurban Bayramı tarihleri Diyanet'ten (2024–2035), arefe yarım günleri dahil.
-      <code>npm install tatil</code> · <a href="https://github.com/zeusgromx/tatil">GitHub</a></p>
+      <code>npm install turkey-holidays</code> · <a href="https://github.com/zeusgromx/turkey-holidays">GitHub</a></p>
   </header>
 
   <div class="ust">
@@ -114,7 +114,7 @@
   <div class="liste" id="liste"></div>
 
   <h2 style="font-size:18px;margin-top:32px">Kullanım</h2>
-  <pre>import { tatiller, isGunuMu, isGunuEkle, isGunuSay, sonrakiTatil } from "tatil";
+  <pre>import { tatiller, isGunuMu, isGunuEkle, isGunuSay, sonrakiTatil } from "turkey-holidays";
 
 isGunuMu("2026-03-20");               // false — Ramazan Bayramı 1. Gün
 isGunuEkle("2026-05-25", 3);          // "2026-06-02" — Kurban Bayramı atlanır

@@ -1,27 +1,27 @@
-# 📅 tatil
+# 📅 turkey-holidays
 
 **Türkiye resmi tatilleri ve iş günü hesabı.** Ramazan ve Kurban Bayramı tarihleri Diyanet'ten
 (2024–2035), arefe yarım günleri, "5 iş günü sonra hangi gün?", "bu ay kaç iş günü var?".
 Bağımlılık yok, TypeScript tipleri dahil, ESM + CommonJS, komut satırı aracıyla.
 
-**[▶ Canlı demo](https://zeusgromx.github.io/tatil/)** · [English](#english)
+**[▶ Canlı demo](https://zeusgromx.github.io/turkey-holidays/)** · [English](#english)
 
 ![tatil demo: Mart 2026 takvimi, Kurban Bayramı'nı atlayan iş günü hesabı](assets/demo.gif)
 
 ```bash
-npm install tatil
+npm install turkey-holidays
 ```
 
 ## Neden?
 
 Kargo teslim tarihi, fatura vadesi, bordro, randevu, yasal süre… Türkiye'de iş günü hesaplayan herkes
 bayram tarihlerini her yıl elle bir listeye yazıyor. Dini bayramlar her yıl ~11 gün kayar, arefe yarım
-gündür, bayram yıl sınırını aşabilir (2033'te iki Ramazan Bayramı var). `tatil` bunu bir kere, test ederek yapar.
+gündür, bayram yıl sınırını aşabilir (2033'te iki Ramazan Bayramı var). `turkey-holidays` bunu bir kere, test ederek yapar.
 
 ## Kullanım
 
 ```ts
-import { isGunuMu, isGunuEkle, isGunuSay, tatiller, tatilMi, sonrakiTatil, bayramlar } from "tatil";
+import { isGunuMu, isGunuEkle, isGunuSay, tatiller, tatilMi, sonrakiTatil, bayramlar } from "turkey-holidays";
 
 isGunuMu("2026-03-20");                 // false — Ramazan Bayramı 1. Gün
 isGunuMu("2026-03-19");                 // true  — arefe; sabah çalışılır (ayarlanabilir)
@@ -53,13 +53,13 @@ isGunuEkle("2026-05-25", 3, {
 ### Komut satırı
 
 ```bash
-npx tatil                       # bu yılın tatilleri
-npx tatil 2027                  # 2027 tatilleri
-npx tatil takvim 2026-03        # aylık takvim
-npx tatil mi 2026-03-19         # o gün tatil / iş günü mü?
-npx tatil ekle 2026-05-25 3     # 3 iş günü sonrası
-npx tatil say 2026-05-01 2026-05-31
-npx tatil sonraki               # sıradaki resmi tatil
+npx turkey-holidays                       # bu yılın tatilleri
+npx turkey-holidays 2027                  # 2027 tatilleri
+npx turkey-holidays takvim 2026-03        # aylık takvim
+npx turkey-holidays mi 2026-03-19         # o gün tatil / iş günü mü?
+npx turkey-holidays ekle 2026-05-25 3     # 3 iş günü sonrası
+npx turkey-holidays say 2026-05-01 2026-05-31
+npx turkey-holidays sonraki               # sıradaki resmi tatil
 ```
 
 ## Veri ve kaynaklar
@@ -73,7 +73,7 @@ npx tatil sonraki               # sıradaki resmi tatil
 - Kapsam dışı bir yıl (2024 öncesi, 2035 sonrası) sorulursa sessizce yanlış sonuç vermek yerine `RangeError` fırlatılır.
 - Hükümetin ilan ettiği **idari izinler** (köprü günleri) resmi tatil değildir ve yalnız kamuyu bağlar;
   gerekiyorsa `ekTatiller` ile ekleyin.
-- Bir tarih hatası görürseniz lütfen kaynağıyla birlikte [issue](https://github.com/zeusgromx/tatil/issues) açın.
+- Bir tarih hatası görürseniz lütfen kaynağıyla birlikte [issue](https://github.com/zeusgromx/turkey-holidays/issues) açın.
 
 ## Geliştirme
 
@@ -86,15 +86,15 @@ npm run build      # dist/ + docs/tatil.js (demo sayfası gerçek paketi çalı�
 ## Lisans
 
 [MIT](LICENSE). İşine yaradıysa bir ⭐ başka geliştiricilerin de bulmasına yardım eder.
-Aynı yazardan: [adres](https://github.com/zeusgromx/adres) (Türkçe adres ayrıştırıcı).
+Aynı yazardan: [turkish-address-parser](https://github.com/zeusgromx/turkish-address-parser) (Türkçe adres ayrıştırıcı).
 
 ---
 
 ## English
 
-**tatil** — Turkish public holidays and business-day calculations for JavaScript/TypeScript.
+**turkey-holidays** — Turkish public holidays and business-day calculations for JavaScript/TypeScript.
 Includes the lunar Ramadan and Sacrifice feasts (Eid al-Fitr / Eid al-Adha) from the official Diyanet
 calendar for 2024–2035, half-day eves (from 13:00), and helpers: `isGunuMu` (is business day),
 `isGunuEkle` (add business days), `isGunuSay` (count business days, inclusive), `tatiller` (holidays of a year),
 `tatilMi` (is holiday), `sonrakiTatil` (next holiday), `bayramlar` (feast ranges). Zero dependencies,
-ESM + CJS, typed, with a CLI (`npx tatil`). Throws `RangeError` outside the covered years instead of guessing.
+ESM + CJS, typed, with a CLI (`npx turkey-holidays`). Throws `RangeError` outside the covered years instead of guessing.
