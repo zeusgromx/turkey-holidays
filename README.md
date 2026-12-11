@@ -12,6 +12,17 @@ Bağımlılık yok, TypeScript tipleri dahil, ESM + CommonJS, komut satırı ara
 npm install turkey-holidays
 ```
 
+> **Not:** Paket henüz npm'de yayınlanmadı ([#1](https://github.com/zeusgromx/turkey-holidays/issues/1)). Yayınlanana kadar kaynaktan derleyip kullanabilirsin:
+>
+> ```bash
+> git clone https://github.com/zeusgromx/turkey-holidays.git
+> cd turkey-holidays
+> npm install && npm run build
+> npm link
+> ```
+>
+> Sonra kendi projende `npm link turkey-holidays` ile bağlayabilirsin.
+
 ## Neden?
 
 Kargo teslim tarihi, fatura vadesi, bordro, randevu, yasal süre… Türkiye'de iş günü hesaplayan herkes
